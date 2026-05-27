@@ -1,0 +1,57 @@
+import { Entity, PrimaryGeneratedColumn, Column, OneToMany } from "typeorm";
+
+import { Vehicle } from "./Vehicle";
+import { Booking } from "./Booking";
+import { ParkingSpot } from "./ParkingSpot";
+import { MeetingRoom } from "./MeetingRoom";
+import { OfficeEquipment } from "./OfficeEquipment";
+
+export enum Role {
+  USER = "USER",
+  ADMIN = "ADMIN",
+}
+
+@Entity()
+export class User {
+  @PrimaryGeneratedColumn("uuid")
+  id!: string;
+
+  @Column()
+  name!: string;
+
+  @Column({ unique: true })
+  email!: string;
+
+  @Column({ select: false })
+  password!: string;
+
+  @Column({ default: Role.USER })
+  role!: Role;
+
+  @Column({ default: true })
+  isActive!: boolean;
+
+  @Column({ default: () => "CURRENT_TIMESTAMP" })
+  createdAt!: Date;
+
+  @Column({ default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
+  updatedAt!: Date;
+
+  @OneToMany(() => Vehicle, (vehicle: Vehicle) => vehicle.user)
+  vehicles!: Vehicle[];
+
+  @OneToMany(() => ParkingSpot, (parkingSpot: ParkingSpot) => parkingSpot.user)
+  parkingSpots!: ParkingSpot[];
+
+  @OneToMany(() => MeetingRoom, (meetingRoom: MeetingRoom) => meetingRoom.user)
+  meetingRooms!: MeetingRoom[];
+
+  @OneToMany(
+    () => OfficeEquipment,
+    (officeEquipment: OfficeEquipment) => officeEquipment.user,
+  )
+  officeEquipments!: OfficeEquipment[];
+
+  @OneToMany(() => Booking, (booking: Booking) => booking.user)
+  bookings!: Booking[];
+}
