@@ -4,19 +4,19 @@ import StatusCodes from "http-status";
 import cookieParser from "cookie-parser";
 import swaggerUi from "swagger-ui-express";
 
-import { swaggerSpec } from "./docs";
+import { buildSwaggerSpec } from "./docs";
 
 import { PORT } from "./config/env";
 import { initDataSource } from "./db";
-import { registerBookingJobs } from "./jobs/booking.jobs";
 import { authRouter } from "./auth/auth.routes";
 import { userRouter } from "./user/user.routes";
 import { bookingRouter } from "./booking/booking.routes";
 import { vehicleRouter } from "./vehicle/vehicle.routes";
+import { holidayRouter } from "./holiday/holiday.routes";
+import { registerBookingJobs } from "./jobs/booking.jobs";
 import { parkingSpotRouter } from "./parkingSpot/parkingSpot.routes";
 import { meetingRoomRouter } from "./meetingRoom/meetingRoom.routes";
 import { officeEquipmentRouter } from "./officeEquipment/officeEquipment.routes";
-import { holidayRouter } from "./holiday/holiday.routes";
 
 export const startApp = async () => {
   const app = express();
@@ -35,6 +35,9 @@ export const startApp = async () => {
     res.json({ message: "API is working" });
   });
 
+  await initDataSource();
+
+  const swaggerSpec = await buildSwaggerSpec();
   app.use("/docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
   app.get("/docs.json", (_req, res) => res.json(swaggerSpec));
 
@@ -51,11 +54,11 @@ export const startApp = async () => {
     res.status(StatusCodes.NOT_FOUND).json({ message: "Endpoint not found" });
   });
 
-  await initDataSource();
   registerBookingJobs();
 
   app.listen(PORT, () => {
     console.log(`App is available at http://localhost:${PORT}`);
+    console.log(`Docs are available at http://localhost:${PORT}/docs`);
   });
 
   return app;

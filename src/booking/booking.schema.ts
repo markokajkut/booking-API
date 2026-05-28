@@ -1,13 +1,9 @@
 import { z } from "zod";
 
 import { BookingStatus } from "@/entities/Booking";
+import { ResourceType } from "@/booking/booking.types";
 
-export const ResourceTypeSchema = z.enum([
-  "vehicle",
-  "parkingSpot",
-  "meetingRoom",
-  "equipment",
-]);
+export const ResourceTypeSchema = z.enum(ResourceType);
 
 export const BookingParamsSchema = z.object({
   id: z.uuid(),

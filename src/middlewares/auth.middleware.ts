@@ -8,12 +8,8 @@ import { Role, User } from "@/entities/User";
 import { signRefreshToken } from "@/utils/tokens";
 import { saveTokensToCookies, signAccessToken } from "@/utils/tokens";
 
-export interface RequestWithUser extends Request {
-  user: AuthUser;
-}
-
 export const isAuthenticated = async (
-  req: RequestWithUser,
+  req: Request,
   res: Response,
   next: NextFunction,
 ) => {
@@ -42,7 +38,11 @@ export const isAuthenticated = async (
           .status(StatusCodes.NOT_FOUND)
           .send("Requested user not found!");
 
-      const payload: AuthUser = { ...user, role: Role.ADMIN };
+      const payload: AuthUser = {
+        id: user.id,
+        name: user.name,
+        role: user.role,
+      };
 
       const access_token = signAccessToken(payload);
       const refresh_token = signRefreshToken(payload);
@@ -60,12 +60,12 @@ export const isAuthenticated = async (
 };
 
 export const isAdmin = async (
-  req: RequestWithUser,
+  req: Request,
   res: Response,
   next: NextFunction,
 ) => {
   try {
-    if (req.user.role === Role.USER) {
+    if (req.user!.role === Role.USER) {
       return res.status(403).json({ error: "Admin access required" });
     }
     return next();

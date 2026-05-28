@@ -1,5 +1,5 @@
-import { Request, Response } from "express";
 import StatusCodes from "http-status";
+import { Request, Response } from "express";
 
 import { db } from "@/db";
 import { MeetingRoom } from "@/entities/MeetingRoom";
@@ -22,7 +22,9 @@ export const getMeetingRoom = async (req: Request, res: Response) => {
     const { id } = req.params as { id: string };
     const room = await db.getRepository(MeetingRoom).findOne({ where: { id } });
     if (!room) {
-      return res.status(StatusCodes.NOT_FOUND).json({ error: "Meeting room not found" });
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Meeting room not found" });
     }
     return res.status(StatusCodes.OK).json(room);
   } catch {
@@ -49,7 +51,9 @@ export const updateMeetingRoom = async (req: Request, res: Response) => {
     const { id } = req.params as { id: string };
     const room = await db.getRepository(MeetingRoom).findOne({ where: { id } });
     if (!room) {
-      return res.status(StatusCodes.NOT_FOUND).json({ error: "Meeting room not found" });
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Meeting room not found" });
     }
     Object.assign(room, req.body);
     await db.getRepository(MeetingRoom).save(room);
@@ -66,13 +70,30 @@ export const deleteMeetingRoom = async (req: Request, res: Response) => {
     const { id } = req.params as { id: string };
     const room = await db.getRepository(MeetingRoom).findOne({ where: { id } });
     if (!room) {
-      return res.status(StatusCodes.NOT_FOUND).json({ error: "Meeting room not found" });
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "Meeting room not found" });
     }
     await db.getRepository(MeetingRoom).delete({ id });
-    return res.status(StatusCodes.OK).json({ message: "Meeting room deleted successfully" });
+    return res
+      .status(StatusCodes.OK)
+      .json({ message: "Meeting room deleted successfully" });
   } catch {
     return res
       .status(StatusCodes.INTERNAL_SERVER_ERROR)
       .json({ error: "Failed to delete meeting room" });
+  }
+};
+
+export const getAvailableMeetingRooms = async (req: Request, res: Response) => {
+  try {
+    const rooms = await db
+      .getRepository(MeetingRoom)
+      .find({ where: { isAvailable: true } });
+    return res.status(StatusCodes.OK).json(rooms);
+  } catch {
+    return res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ error: "Failed to fetch available meeting rooms" });
   }
 };

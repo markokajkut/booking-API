@@ -10,35 +10,38 @@ import { listOfficeEquipment } from "@/controllers/officeEquipment.controller";
 import { createOfficeEquipment } from "@/controllers/officeEquipment.controller";
 import { updateOfficeEquipment } from "@/controllers/officeEquipment.controller";
 import { deleteOfficeEquipment } from "@/controllers/officeEquipment.controller";
+import { getAvailableOfficeEquipment } from "@/controllers/officeEquipment.controller";
 
 const router = Router();
 
-router.get("/", isAuthenticated as any, listOfficeEquipment);
+router.get("/", isAuthenticated, isAdmin, listOfficeEquipment);
+router.get("/available", isAuthenticated, getAvailableOfficeEquipment);
 router.get(
   "/:id",
-  isAuthenticated as any,
+  isAuthenticated,
+  isAdmin,
   validate(OfficeEquipmentParamsSchema, "params"),
   getOfficeEquipment,
 );
 router.post(
   "/",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(CreateOfficeEquipmentSchema),
   createOfficeEquipment,
 );
 router.put(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(OfficeEquipmentParamsSchema, "params"),
   validate(UpdateOfficeEquipmentSchema),
   updateOfficeEquipment,
 );
 router.delete(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(OfficeEquipmentParamsSchema, "params"),
   deleteOfficeEquipment,
 );

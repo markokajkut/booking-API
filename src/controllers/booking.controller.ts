@@ -1,58 +1,55 @@
-import { Response } from "express";
 import StatusCodes from "http-status";
+import { Request, Response } from "express";
 
 import { db } from "@/db";
 import { User } from "@/entities/User";
 import { Vehicle } from "@/entities/Vehicle";
 import { ParkingSpot } from "@/entities/ParkingSpot";
 import { MeetingRoom } from "@/entities/MeetingRoom";
-import { ResourceRelation } from "@/utils/booking.utils";
+import { ResourceType } from "@/booking/booking.types";
 import { Booking, BookingStatus } from "@/entities/Booking";
 import { OfficeEquipment } from "@/entities/OfficeEquipment";
-import { RequestWithUser } from "@/middlewares/auth.middleware";
 import { validateBooking, BookableResource } from "@/utils/booking.utils";
-
-type ResourceType = "vehicle" | "parkingSpot" | "meetingRoom" | "equipment";
 
 const resolveResource = async (
   resourceType: ResourceType,
   resourceId: string,
 ): Promise<{
   resource: BookableResource | null;
-  relation: ResourceRelation;
+  relation: ResourceType;
 }> => {
   switch (resourceType) {
-    case "vehicle": {
+    case ResourceType.VEHICLE: {
       const resource = await db
         .getRepository(Vehicle)
         .findOne({ where: { id: resourceId } });
-      return { resource, relation: "vehicle" };
+      return { resource, relation: ResourceType.VEHICLE };
     }
-    case "parkingSpot": {
+    case ResourceType.PARKING_SPOT: {
       const resource = await db
         .getRepository(ParkingSpot)
         .findOne({ where: { id: resourceId } });
-      return { resource, relation: "parkingSpot" };
+      return { resource, relation: ResourceType.PARKING_SPOT };
     }
-    case "meetingRoom": {
+    case ResourceType.MEETING_ROOM: {
       const resource = await db
         .getRepository(MeetingRoom)
         .findOne({ where: { id: resourceId } });
-      return { resource, relation: "meetingRoom" };
+      return { resource, relation: ResourceType.MEETING_ROOM };
     }
-    case "equipment": {
+    case ResourceType.EQUIPMENT: {
       const resource = await db
         .getRepository(OfficeEquipment)
         .findOne({ where: { id: resourceId } });
-      return { resource, relation: "equipment" };
+      return { resource, relation: ResourceType.EQUIPMENT };
     }
   }
 };
 
-export const listMyBookings = async (req: RequestWithUser, res: Response) => {
+export const listMyBookings = async (req: Request, res: Response) => {
   try {
     const bookings = await db.getRepository(Booking).find({
-      where: { user: { id: req.user.id } },
+      where: { user: { id: req.user!.id } },
       relations: {
         vehicle: true,
         parkingSpot: true,
@@ -69,7 +66,7 @@ export const listMyBookings = async (req: RequestWithUser, res: Response) => {
   }
 };
 
-export const listAllBookings = async (_req: RequestWithUser, res: Response) => {
+export const listAllBookings = async (_req: Request, res: Response) => {
   try {
     const bookings = await db.getRepository(Booking).find({
       relations: {
@@ -89,7 +86,7 @@ export const listAllBookings = async (_req: RequestWithUser, res: Response) => {
   }
 };
 
-export const createBooking = async (req: RequestWithUser, res: Response) => {
+export const createBooking = async (req: Request, res: Response) => {
   try {
     const {
       resourceType,
@@ -131,7 +128,7 @@ export const createBooking = async (req: RequestWithUser, res: Response) => {
 
     const user = await db
       .getRepository(User)
-      .findOne({ where: { id: req.user.id } });
+      .findOne({ where: { id: req.user!.id } });
 
     const booking = db.getRepository(Booking).create({
       startTime,
@@ -150,7 +147,7 @@ export const createBooking = async (req: RequestWithUser, res: Response) => {
   }
 };
 
-export const cancelBooking = async (req: RequestWithUser, res: Response) => {
+export const cancelBooking = async (req: Request, res: Response) => {
   try {
     const { id } = req.params as { id: string };
 
@@ -165,7 +162,7 @@ export const cancelBooking = async (req: RequestWithUser, res: Response) => {
         .json({ error: "Booking not found" });
     }
 
-    if (booking.user?.id !== req.user.id) {
+    if (booking.user?.id !== req.user!.id) {
       return res
         .status(StatusCodes.FORBIDDEN)
         .json({ error: "You can only cancel your own bookings" });
@@ -193,7 +190,7 @@ export const cancelBooking = async (req: RequestWithUser, res: Response) => {
   }
 };
 
-export const approveBooking = async (req: RequestWithUser, res: Response) => {
+export const approveBooking = async (req: Request, res: Response) => {
   try {
     const { id } = req.params as { id: string };
 
@@ -220,7 +217,7 @@ export const approveBooking = async (req: RequestWithUser, res: Response) => {
   }
 };
 
-export const rejectBooking = async (req: RequestWithUser, res: Response) => {
+export const rejectBooking = async (req: Request, res: Response) => {
   try {
     const { id } = req.params as { id: string };
 

@@ -19,7 +19,24 @@ export const schemas = {
   ResourceType: {
     type: "string",
     enum: ["vehicle", "parkingSpot", "meetingRoom", "equipment"],
+    description:
+      "Kind of resource being booked. Must match the entity referenced by `resourceId`.",
     example: "meetingRoom",
+  },
+
+  CreateBookingRequest: {
+    type: "object",
+    required: ["resourceType", "resourceId", "startTime", "endTime"],
+    properties: {
+      resourceType: { $ref: "#/components/schemas/ResourceType" },
+      resourceId: {
+        type: "string",
+        format: "uuid",
+        description: "UUID of the resource to book",
+      },
+      startTime: { type: "string", format: "date-time" },
+      endTime: { type: "string", format: "date-time" },
+    },
   },
 
   OfficeEquipmentType: {

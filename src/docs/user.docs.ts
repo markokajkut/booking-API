@@ -17,6 +17,7 @@ export const userPaths = {
           },
         },
         401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         500: { description: "Internal server error" },
       },
     },
@@ -24,7 +25,7 @@ export const userPaths = {
     post: {
       tags: ["Users"],
       summary: "Create a user",
-      description: "Creates a new user (admin management, not self-registration — use `/auth/register` for that).",
+      description: "Creates a new user (admin management, not self-registration — use `/auth/register` for that). **Admin only.**",
       security: [{ cookieAuth: [] }],
       requestBody: {
         required: true,
@@ -46,6 +47,8 @@ export const userPaths = {
       responses: {
         201: { description: "User created", content: { "application/json": { schema: { $ref: "#/components/schemas/User" } } } },
         400: { description: "Validation error" },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         409: { description: "Email already exists" },
         500: { description: "Internal server error" },
       },
@@ -56,10 +59,13 @@ export const userPaths = {
     get: {
       tags: ["Users"],
       summary: "Get a user by ID",
+      description: "**Admin only.**",
       security: [{ cookieAuth: [] }],
       parameters: [idParam],
       responses: {
         200: { description: "User found", content: { "application/json": { schema: { $ref: "#/components/schemas/User" } } } },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         404: { description: "User not found" },
         500: { description: "Internal server error" },
       },
@@ -68,6 +74,7 @@ export const userPaths = {
     put: {
       tags: ["Users"],
       summary: "Update a user",
+      description: "**Admin only.**",
       security: [{ cookieAuth: [] }],
       parameters: [idParam],
       requestBody: {
@@ -89,6 +96,8 @@ export const userPaths = {
       },
       responses: {
         200: { description: "User updated", content: { "application/json": { schema: { $ref: "#/components/schemas/User" } } } },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         404: { description: "User not found" },
         409: { description: "Email already in use" },
         500: { description: "Internal server error" },
@@ -98,11 +107,13 @@ export const userPaths = {
     delete: {
       tags: ["Users"],
       summary: "Delete a user",
-      description: "Hard-deletes the user record from the database.",
+      description: "Hard-deletes the user record from the database. **Admin only.**",
       security: [{ cookieAuth: [] }],
       parameters: [idParam],
       responses: {
         200: { description: "User deleted", content: { "application/json": { schema: { $ref: "#/components/schemas/MessageResponse" } } } },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         404: { description: "User not found" },
         500: { description: "Internal server error" },
       },

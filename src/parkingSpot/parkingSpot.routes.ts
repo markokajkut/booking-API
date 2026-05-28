@@ -10,35 +10,38 @@ import { isAuthenticated, isAdmin } from "@/middlewares/auth.middleware";
 import { createParkingSpot } from "@/controllers/parkingSpot.controller";
 import { updateParkingSpot } from "@/controllers/parkingSpot.controller";
 import { deleteParkingSpot } from "@/controllers/parkingSpot.controller";
+import { getAvailableParkingSpots } from "@/controllers/parkingSpot.controller";
 
 const router = Router();
 
-router.get("/", isAuthenticated as any, listParkingSpots);
+router.get("/", isAuthenticated, listParkingSpots);
+router.get("/available", isAuthenticated, getAvailableParkingSpots);
 router.get(
   "/:id",
-  isAuthenticated as any,
+  isAuthenticated,
+  isAdmin,
   validate(ParkingSpotParamsSchema, "params"),
   getParkingSpot,
 );
 router.post(
   "/",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(CreateParkingSpotSchema),
   createParkingSpot,
 );
 router.put(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(ParkingSpotParamsSchema, "params"),
   validate(UpdateParkingSpotSchema),
   updateParkingSpot,
 );
 router.delete(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(ParkingSpotParamsSchema, "params"),
   deleteParkingSpot,
 );

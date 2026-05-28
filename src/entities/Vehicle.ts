@@ -14,34 +14,34 @@ export class Vehicle {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column()
+  @Column({ type: "varchar" })
   make!: string;
 
-  @Column()
+  @Column({ type: "varchar" })
   model!: string;
 
   @Column({ type: "integer" })
   yearOfManufacture!: number;
 
-  @Column()
+  @Column({ type: "varchar" })
   color!: string;
 
-  @Column()
+  @Column({ type: "varchar" })
   registrationNumber!: string;
 
-  @Column({ default: true })
+  @Column({ type: "boolean", default: true })
   isAvailable!: boolean;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   allowOutsideWorkingHours!: boolean;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   allowWeekends!: boolean;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
   createdAt!: Date;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
   updatedAt!: Date;
 
   @ManyToOne(() => User, (user: User) => user.vehicles, {

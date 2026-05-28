@@ -13,7 +13,7 @@ export const register = async (req: Request, res: Response) => {
   try {
     const { name, email, password } = req.body;
 
-    const user = await db.getRepository(User).create({
+    const user = db.getRepository(User).create({
       name,
       email,
       password: hashPassword(password),
@@ -77,10 +77,38 @@ export const login = async (req: Request, res: Response) => {
   }
 };
 
+export const me = async (req: Request, res: Response) => {
+  try {
+    const { id } = req.user!;
+
+    const user = await db.getRepository(User).findOne({
+      where: { id, isActive: true },
+    });
+
+    if (!user)
+      return res
+        .status(StatusCodes.NOT_FOUND)
+        .json({ error: "User not found" });
+
+    const { password: _pw, ...safeUser } = user;
+    return res.status(StatusCodes.OK).json({ user: safeUser });
+  } catch {
+    return res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ error: "Failed to fetch user" });
+  }
+};
+
 export const logout = (_req: Request, res: Response) => {
-  res.clearCookie("access_token");
-  res.clearCookie("refresh_token");
-  return res
-    .status(StatusCodes.OK)
-    .json({ message: "Logged out successfully" });
+  try {
+    res.clearCookie("access_token");
+    res.clearCookie("refresh_token");
+    return res
+      .status(StatusCodes.OK)
+      .json({ message: "Logged out successfully" });
+  } catch {
+    return res
+      .status(StatusCodes.INTERNAL_SERVER_ERROR)
+      .json({ error: "Failed to logout" });
+  }
 };

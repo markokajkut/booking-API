@@ -3,6 +3,8 @@ import { DataSource } from "typeorm";
 
 import { DB_HOST, DB_PORT, DB_USER, DB_PASSWORD, DB_NAME } from "./env";
 
+const isDev = process.env.NODE_ENV !== "production";
+
 export const appDataSource = new DataSource({
   type: "postgres",
 
@@ -13,11 +15,14 @@ export const appDataSource = new DataSource({
   password: DB_PASSWORD,
   database: DB_NAME,
 
-  synchronize: true,
+  // In development, synchronize keeps the schema up to date automatically.
+  // In production, set NODE_ENV=production and use `pnpm run migration:run`.
+  synchronize: isDev,
 
-  logging: true,
+  logging: isDev,
 
-  entities: ["src/entities/*.ts"],
-  migrations: [],
+  entities: isDev ? ["src/entities/*.ts"] : ["dist/entities/*.js"],
+  migrations: isDev ? ["src/migrations/*.ts"] : ["dist/migrations/*.js"],
+  migrationsTableName: "migrations",
   subscribers: [],
 });

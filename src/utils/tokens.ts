@@ -2,10 +2,8 @@ import { Response } from "express";
 
 import { signJwt } from "./jwt";
 import { AuthUser } from "@/user/user.types";
-import {
-  ACCESS_TOKEN_EXPIRES_IN_MINUTES,
-  REFRESH_TOKEN_EXPIRES_IN_MINUTES,
-} from "@/config/env";
+import { ACCESS_TOKEN_EXPIRES_IN_MINUTES } from '@/config/env';
+import { REFRESH_TOKEN_EXPIRES_IN_MINUTES } from '@/config/env';
 
 interface Tokens {
   access_token: string;

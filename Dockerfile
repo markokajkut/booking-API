@@ -22,5 +22,4 @@ RUN pnpm prune --prod
 
 EXPOSE 3000
 
-# TypeORM with synchronize:true handles schema on first connect — no migrations needed
 CMD ["node", "dist/index.js"]

@@ -19,19 +19,19 @@ export class Booking {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column()
+  @Column({ type: "timestamp" })
   startTime!: Date;
 
-  @Column()
+  @Column({ type: "timestamp" })
   endTime!: Date;
 
-  @Column({ default: BookingStatus.PENDING })
+  @Column({ type: "enum", enum: BookingStatus, default: BookingStatus.PENDING })
   status!: BookingStatus;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
   createdAt!: Date;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
   updatedAt!: Date;
 
   @ManyToOne(() => User, (user: User) => user.bookings, {

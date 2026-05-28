@@ -14,22 +14,22 @@ export class ParkingSpot {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column()
+  @Column({ type: "integer" })
   spotNumber!: number;
 
-  @Column({ default: true })
+  @Column({ type: "boolean", default: true })
   isAvailable!: boolean;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   allowOutsideWorkingHours!: boolean;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   allowWeekends!: boolean;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
   createdAt!: Date;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
   updatedAt!: Date;
 
   @ManyToOne(() => User, (user: User) => user.parkingSpots, {

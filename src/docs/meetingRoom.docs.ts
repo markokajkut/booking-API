@@ -15,10 +15,12 @@ export const meetingRoomPaths = {
     get: {
       tags: ["Meeting Rooms"],
       summary: "List all meeting rooms",
+      description: "Returns every meeting room regardless of availability. **Admin only.**",
       security: [{ cookieAuth: [] }],
       responses: {
         200: { description: "List of meeting rooms", content: { "application/json": { schema: { type: "array", items: { $ref: "#/components/schemas/MeetingRoom" } } } } },
         401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         500: { description: "Internal server error" },
       },
     },
@@ -46,14 +48,42 @@ export const meetingRoomPaths = {
     },
   },
 
+  "/meeting-rooms/available": {
+    get: {
+      tags: ["Meeting Rooms"],
+      summary: "List available meeting rooms",
+      description:
+        "Returns meeting rooms where `isAvailable` is `true`. Any authenticated user can use this when choosing a resource to book.",
+      security: [{ cookieAuth: [] }],
+      responses: {
+        200: {
+          description: "Available meeting rooms",
+          content: {
+            "application/json": {
+              schema: {
+                type: "array",
+                items: { $ref: "#/components/schemas/MeetingRoom" },
+              },
+            },
+          },
+        },
+        401: { description: "Unauthenticated" },
+        500: { description: "Internal server error" },
+      },
+    },
+  },
+
   "/meeting-rooms/{id}": {
     get: {
       tags: ["Meeting Rooms"],
       summary: "Get a meeting room by ID",
+      description: "**Admin only.**",
       security: [{ cookieAuth: [] }],
       parameters: [idParam],
       responses: {
         200: { description: "Meeting room found", content: { "application/json": { schema: { $ref: "#/components/schemas/MeetingRoom" } } } },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         404: { description: "Meeting room not found" },
       },
     },

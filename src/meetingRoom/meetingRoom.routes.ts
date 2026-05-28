@@ -10,35 +10,38 @@ import { isAuthenticated, isAdmin } from "@/middlewares/auth.middleware";
 import { createMeetingRoom } from "@/controllers/meetingRoom.controller";
 import { updateMeetingRoom } from "@/controllers/meetingRoom.controller";
 import { deleteMeetingRoom } from "@/controllers/meetingRoom.controller";
+import { getAvailableMeetingRooms } from "@/controllers/meetingRoom.controller";
 
 const router = Router();
 
-router.get("/", isAuthenticated as any, listMeetingRooms);
+router.get("/", isAuthenticated, isAdmin, listMeetingRooms);
+router.get("/available", isAuthenticated, getAvailableMeetingRooms);
 router.get(
   "/:id",
-  isAuthenticated as any,
+  isAuthenticated,
+  isAdmin,
   validate(MeetingRoomParamsSchema, "params"),
   getMeetingRoom,
 );
 router.post(
   "/",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(CreateMeetingRoomSchema),
   createMeetingRoom,
 );
 router.put(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(MeetingRoomParamsSchema, "params"),
   validate(UpdateMeetingRoomSchema),
   updateMeetingRoom,
 );
 router.delete(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(MeetingRoomParamsSchema, "params"),
   deleteMeetingRoom,
 );

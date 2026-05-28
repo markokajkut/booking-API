@@ -11,33 +11,33 @@ import { createBooking, cancelBooking } from "@/controllers/booking.controller";
 
 const router = Router();
 
-router.get("/mine", isAuthenticated as any, listMyBookings as any);
-router.get("/", isAuthenticated as any, isAdmin as any, listAllBookings as any);
+router.get("/mine", isAuthenticated, listMyBookings);
+router.get("/", isAuthenticated, isAdmin, listAllBookings);
 router.post(
   "/",
-  isAuthenticated as any,
+  isAuthenticated,
   validate(CreateBookingSchema),
-  createBooking as any,
+  createBooking,
 );
 router.patch(
   "/:id/cancel",
-  isAuthenticated as any,
+  isAuthenticated,
   validate(BookingParamsSchema, "params"),
-  cancelBooking as any,
+  cancelBooking,
 );
 router.patch(
   "/:id/approve",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(BookingParamsSchema, "params"),
-  approveBooking as any,
+  approveBooking,
 );
 router.patch(
   "/:id/reject",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(BookingParamsSchema, "params"),
-  rejectBooking as any,
+  rejectBooking,
 );
 
 export const bookingRouter = router;

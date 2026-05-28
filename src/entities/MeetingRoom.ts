@@ -14,25 +14,25 @@ export class MeetingRoom {
   @PrimaryGeneratedColumn("uuid")
   id!: string;
 
-  @Column()
+  @Column({ type: "integer" })
   roomNumber!: number;
 
-  @Column()
+  @Column({ type: "integer" })
   floor!: number;
 
-  @Column({ default: true })
+  @Column({ type: "boolean", default: true })
   isAvailable!: boolean;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   allowOutsideWorkingHours!: boolean;
 
-  @Column({ default: false })
+  @Column({ type: "boolean", default: false })
   allowWeekends!: boolean;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP" })
   createdAt!: Date;
 
-  @Column({ default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
+  @Column({ type: "timestamp", default: () => "CURRENT_TIMESTAMP", onUpdate: "CURRENT_TIMESTAMP" })
   updatedAt!: Date;
 
   @ManyToOne(() => User, (user: User) => user.meetingRooms, {

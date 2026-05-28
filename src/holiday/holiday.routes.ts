@@ -8,18 +8,18 @@ import { listHolidays, createHoliday } from "@/controllers/holiday.controller";
 
 const router = Router();
 
-router.get("/", isAuthenticated as any, listHolidays);
+router.get("/", isAuthenticated, listHolidays);
 router.post(
   "/",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(CreateHolidaySchema),
   createHoliday,
 );
 router.delete(
   "/:id",
-  isAuthenticated as any,
-  isAdmin as any,
+  isAuthenticated,
+  isAdmin,
   validate(HolidayParamsSchema, "params"),
   deleteHoliday,
 );

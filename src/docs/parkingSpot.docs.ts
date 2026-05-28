@@ -45,14 +45,42 @@ export const parkingSpotPaths = {
     },
   },
 
+  "/parking-spots/available": {
+    get: {
+      tags: ["Parking Spots"],
+      summary: "List available parking spots",
+      description:
+        "Returns parking spots where `isAvailable` is `true`. Any authenticated user can use this when choosing a resource to book.",
+      security: [{ cookieAuth: [] }],
+      responses: {
+        200: {
+          description: "Available parking spots",
+          content: {
+            "application/json": {
+              schema: {
+                type: "array",
+                items: { $ref: "#/components/schemas/ParkingSpot" },
+              },
+            },
+          },
+        },
+        401: { description: "Unauthenticated" },
+        500: { description: "Internal server error" },
+      },
+    },
+  },
+
   "/parking-spots/{id}": {
     get: {
       tags: ["Parking Spots"],
       summary: "Get a parking spot by ID",
+      description: "**Admin only.**",
       security: [{ cookieAuth: [] }],
       parameters: [idParam],
       responses: {
         200: { description: "Parking spot found", content: { "application/json": { schema: { $ref: "#/components/schemas/ParkingSpot" } } } },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         404: { description: "Parking spot not found" },
       },
     },

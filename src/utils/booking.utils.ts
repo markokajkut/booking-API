@@ -1,5 +1,6 @@
 import { db } from "@/db";
 import { Holiday } from "@/entities/Holiday";
+import { ResourceType } from "@/booking/booking.types";
 import { Booking, BookingStatus } from "@/entities/Booking";
 
 const WORK_START = 8;
@@ -12,17 +13,11 @@ export interface BookableResource {
   allowWeekends: boolean;
 }
 
-export type ResourceRelation =
-  | "vehicle"
-  | "parkingSpot"
-  | "meetingRoom"
-  | "equipment";
-
 export interface BookingValidationInput {
   startTime: Date;
   endTime: Date;
   resource: BookableResource;
-  resourceRelation: ResourceRelation;
+  resourceRelation: ResourceType;
   excludeBookingId?: string;
 }
 
@@ -51,7 +46,7 @@ const isWithinWorkingHours = (start: Date, end: Date): boolean => {
 };
 
 const hasOverlap = async (
-  resourceRelation: ResourceRelation,
+  resourceRelation: ResourceType,
   resourceId: string,
   startTime: Date,
   endTime: Date,

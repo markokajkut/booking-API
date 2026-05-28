@@ -84,6 +84,33 @@ export const authPaths = {
     },
   },
 
+  "/auth/me": {
+    get: {
+      tags: ["Auth"],
+      summary: "Get current user",
+      description: "Returns the full profile of the authenticated user.",
+      security: [{ cookieAuth: [] }],
+      responses: {
+        200: {
+          description: "Current user profile",
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                properties: {
+                  user: { $ref: "#/components/schemas/User" },
+                },
+              },
+            },
+          },
+        },
+        401: { description: "Not authenticated" },
+        404: { description: "User not found", content: { "application/json": { schema: { $ref: "#/components/schemas/ErrorResponse" } } } },
+        500: { description: "Internal server error" },
+      },
+    },
+  },
+
   "/auth/logout": {
     post: {
       tags: ["Auth"],

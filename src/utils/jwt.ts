@@ -1,4 +1,4 @@
-import jwt, { JwtPayload } from "jsonwebtoken";
+import jwt from "jsonwebtoken";
 
 import { JWT_SECRET, ACCESS_TOKEN_EXPIRES_IN_MINUTES } from "@/config/env";
 

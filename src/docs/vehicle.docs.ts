@@ -18,10 +18,12 @@ export const vehiclePaths = {
     get: {
       tags: ["Vehicles"],
       summary: "List all vehicles",
+      description: "Returns every vehicle regardless of availability. **Admin only.**",
       security: [{ cookieAuth: [] }],
       responses: {
         200: { description: "List of vehicles", content: { "application/json": { schema: { type: "array", items: { $ref: "#/components/schemas/Vehicle" } } } } },
         401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         500: { description: "Internal server error" },
       },
     },
@@ -52,14 +54,42 @@ export const vehiclePaths = {
     },
   },
 
+  "/vehicles/available": {
+    get: {
+      tags: ["Vehicles"],
+      summary: "List available vehicles",
+      description:
+        "Returns vehicles where `isAvailable` is `true`. Any authenticated user can use this when choosing a resource to book.",
+      security: [{ cookieAuth: [] }],
+      responses: {
+        200: {
+          description: "Available vehicles",
+          content: {
+            "application/json": {
+              schema: {
+                type: "array",
+                items: { $ref: "#/components/schemas/Vehicle" },
+              },
+            },
+          },
+        },
+        401: { description: "Unauthenticated" },
+        500: { description: "Internal server error" },
+      },
+    },
+  },
+
   "/vehicles/{id}": {
     get: {
       tags: ["Vehicles"],
       summary: "Get a vehicle by ID",
+      description: "**Admin only.**",
       security: [{ cookieAuth: [] }],
       parameters: [idParam],
       responses: {
         200: { description: "Vehicle found", content: { "application/json": { schema: { $ref: "#/components/schemas/Vehicle" } } } },
+        401: { description: "Unauthenticated" },
+        403: { description: "Admin access required" },
         404: { description: "Vehicle not found" },
         500: { description: "Internal server error" },
       },
